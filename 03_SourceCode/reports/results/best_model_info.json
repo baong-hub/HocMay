@@ -1,0 +1,13 @@
+{
+  "model": "Stacking (RF + HGB + Ridge)",
+  "cv_rmse": 164.204374808394,
+  "target_transform": "sqrt",
+  "test": {
+    "RMSE": 173.08295328209383,
+    "MAE": 105.06859499559437,
+    "R2": 0.9281188430815104,
+    "RMSLE": 0.3998607330411521
+  },
+  "huan_luyen_tren": "6761 giờ (282 ngày) – tập train",
+  "random_state": 42
+}

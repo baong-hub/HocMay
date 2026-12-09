@@ -1,0 +1,31 @@
+{
+  "Ridge": {
+    "alpha": 0.001
+  },
+  "Lasso": {
+    "alpha": 1e-05
+  },
+  "kNN": {
+    "n_neighbors": 16,
+    "p": 2,
+    "weights": "distance"
+  },
+  "Cây quyết định": {
+    "ccp_alpha": 0.01,
+    "max_depth": null,
+    "min_samples_leaf": 7
+  },
+  "Rừng ngẫu nhiên": {
+    "n_estimators": 300,
+    "min_samples_leaf": 1,
+    "max_features": 0.3,
+    "max_depth": 20
+  },
+  "Gradient Boosting (HGB)": {
+    "l2_regularization": 0.00534,
+    "learning_rate": 0.03286,
+    "max_iter": 1200,
+    "max_leaf_nodes": 31,
+    "min_samples_leaf": 20
+  }
+}

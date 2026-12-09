@@ -48,18 +48,20 @@ def plot_residuals(y_true, y_pred, title="", save_path=None):
 
     ax[0, 0].scatter(y_pred, resid, s=6, alpha=0.4)
     ax[0, 0].axhline(0, color="red", lw=1)
-    ax[0, 0].set(xlabel="Giá trị dự báo", ylabel="Phần dư", title="Residual vs Predicted")
+    ax[0, 0].set(xlabel="Số xe dự báo", ylabel="Phần dư (thực tế − dự báo)", title="(a) Phần dư theo giá trị dự báo")
 
     lim = [0, max(y_true.max(), y_pred.max())]
     ax[0, 1].scatter(y_true, y_pred, s=6, alpha=0.4)
-    ax[0, 1].plot(lim, lim, color="red", lw=1)
-    ax[0, 1].set(xlabel="Thực tế", ylabel="Dự báo", title="Actual vs Predicted")
+    ax[0, 1].plot(lim, lim, color="red", lw=1, label="Dự báo hoàn hảo (y = ŷ)")
+    ax[0, 1].legend()
+    ax[0, 1].set(xlabel="Số xe thực tế", ylabel="Số xe dự báo", title="(b) Thực tế so với dự báo")
 
     ax[1, 0].hist(resid, bins=50)
-    ax[1, 0].set(xlabel="Phần dư", title="Phân phối phần dư")
+    ax[1, 0].set(xlabel="Phần dư (xe)", ylabel="Số giờ", title="(c) Phân bố phần dư")
 
     stats.probplot(resid, dist="norm", plot=ax[1, 1])
-    ax[1, 1].set_title("Q-Q plot phần dư")
+    ax[1, 1].set(title="(d) Biểu đồ Q-Q của phần dư (so với phân phối chuẩn)",
+                 xlabel="Phân vị lý thuyết", ylabel="Phân vị của phần dư")
 
     fig.suptitle(title)
     fig.tight_layout()

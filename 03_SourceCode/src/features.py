@@ -18,6 +18,16 @@ from . import config
 RUSH_HOURS = {7, 8, 9, 17, 18, 19}
 
 
+def humidity_from_dew_point(temperature, dew_point):
+    """Độ ẩm tương đối (%) từ nhiệt độ và điểm sương – công thức Magnus.
+
+    Kiểm chứng trên các dòng hợp lệ của bộ dữ liệu: sai số tuyệt đối trung bình ≈ 0.24 %,
+    tương quan 0.999 → dùng để khôi phục các giá trị humidity = 0 (lỗi cảm biến).
+    """
+    a, b = 17.625, 243.04
+    return 100 * np.exp(a * dew_point / (b + dew_point)) / np.exp(a * temperature / (b + temperature))
+
+
 class FeatureEngineer(BaseEstimator, TransformerMixin):
     """Tạo đặc trưng lịch, chu kỳ giờ, cờ thời tiết và tương tác Hour × ngày làm việc.
 
@@ -36,7 +46,17 @@ class FeatureEngineer(BaseEstimator, TransformerMixin):
 
     def transform(self, X: pd.DataFrame) -> pd.DataFrame:
         X = X.copy()
-        date = pd.to_datetime(X[config.DATE_COL], format=config.DATE_FORMAT)
+
+        # --- Sửa giá trị bất khả thi: humidity = 0 % (17 giờ rạng sáng cuối 5/2018) ---
+        # Khôi phục bằng công thức Magnus từ temperature & dew point; nếu không tính
+        # được thì để NaN cho SimpleImputer trong Pipeline xử lý.
+        bad = X["humidity"] <= 0
+        if bad.any():
+            est = humidity_from_dew_point(X.loc[bad, "temperature"], X.loc[bad, "dew_point_temperature"])
+            X["humidity"] = X["humidity"].astype(float)
+            X.loc[bad, "humidity"] = est.clip(1, 100)
+
+        date =pd.to_datetime(X[config.DATE_COL], format=config.DATE_FORMAT)
 
         # --- Lịch ---------------------------------------------------------
         X["month"] = date.dt.month

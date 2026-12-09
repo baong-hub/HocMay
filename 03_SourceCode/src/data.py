@@ -2,9 +2,22 @@
 from __future__ import annotations
 
 import pandas as pd
-from sklearn.model_selection import GroupShuffleSplit
+from sklearn.model_selection import GroupKFold, GroupShuffleSplit
 
 from . import config
+
+
+class DayGroupKFold(GroupKFold):
+    """GroupKFold tự lấy cột 'date' trong X làm nhóm khi không truyền `groups`.
+
+    Nhờ vậy có thể dùng làm `cv` cho cả những estimator không chuyển tiếp `groups`
+    xuống bộ chia nội bộ (vd. StackingRegressor) mà vẫn bảo đảm chia THEO NGÀY.
+    """
+
+    def split(self, X, y=None, groups=None):
+        if groups is None:
+            groups = X[config.DATE_COL]
+        return super().split(X, y, groups)
 
 
 def load_raw(path=config.RAW_DATA_PATH) -> pd.DataFrame:

@@ -1,0 +1,7 @@
+﻿model,so_to_hop_thu,CV_RMSE_mac_dinh,CV_RMSE_sau_tinh_chinh,CV_RMSE_std,cai_thien_%,best_params,thoi_gian_s
+Gradient Boosting (HGB),40,171.331,168.151,16.999,1.856,"{'l2_regularization': 0.00534, 'learning_rate': 0.03286, 'max_iter': 1200, 'max_leaf_nodes': 31, 'min_samples_leaf': 20}",4211.506
+Rừng ngẫu nhiên,20,180.778,171.53,14.326,5.116,"{'n_estimators': 300, 'min_samples_leaf': 1, 'max_features': 0.3, 'max_depth': 20}",347.572
+kNN,30,230.576,223.781,13.391,2.947,"{'n_neighbors': 16, 'p': 2, 'weights': 'distance'}",26.176
+Cây quyết định,40,260.798,230.502,15.747,11.617,"{'ccp_alpha': 0.01, 'max_depth': None, 'min_samples_leaf': 7}",9.048
+Ridge,30,269.519,269.415,8.09,0.038,{'alpha': 0.001},9.604
+Lasso,20,269.605,269.417,8.089,0.07,{'alpha': 1e-05},332.375

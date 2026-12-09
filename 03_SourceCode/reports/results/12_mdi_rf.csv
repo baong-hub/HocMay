@@ -1,0 +1,22 @@
+﻿dac_trung,MDI
+Ngày lễ,0.0007
+Có tuyết,0.0014
+Lượng tuyết (log),0.0018
+Cuối tuần,0.0025
+Ngày làm việc,0.0043
+Thứ trong tuần,0.0092
+Tốc độ gió,0.0092
+Tầm nhìn,0.0149
+Tháng,0.0262
+cos(giờ),0.0384
+Giờ × loại ngày,0.042
+Giờ (one-hot),0.0423
+Giờ cao điểm,0.0427
+Lượng mưa (log),0.0439
+Có mưa,0.0455
+Bức xạ mặt trời,0.0536
+Điểm sương,0.0605
+Độ ẩm,0.0847
+Mùa,0.1159
+sin(giờ),0.1489
+Nhiệt độ,0.2113

@@ -17,6 +17,9 @@ RAW_ENCODING = "cp1252"          # file gốc chứa ký tự '°' nên không �
 BEST_MODEL_PATH = MODELS_DIR / "best_model.joblib"
 
 RANDOM_STATE = 42
+# Phép biến đổi biến mục tiêu mặc định – chọn bằng đánh giá chéo ở notebook 02 (mục 4):
+# √y cho RMSE thấp nhất ở cả Ridge và Gradient Boosting (so với log(1+y) và không biến đổi).
+TARGET_TRANSFORM = "sqrt"
 TEST_SIZE = 0.2                  # tỷ lệ số NGÀY giữ lại làm tập test
 N_SPLITS = 5                     # số fold cho GroupKFold
 
@@ -53,6 +56,46 @@ RAW_FEATURES = [
 
 SEASONS = ["Winter", "Spring", "Summer", "Autumn"]
 HOLIDAY_VALUES = ["No Holiday", "Holiday"]
+
+# ----------------------------------------------------------------------------
+# Nhãn tiếng Việt cho biểu đồ / báo cáo
+# ----------------------------------------------------------------------------
+VI_LABELS = {
+    "rented_bike_count": "Số xe thuê",
+    "hour": "Giờ",
+    "temperature": "Nhiệt độ (°C)",
+    "humidity": "Độ ẩm (%)",
+    "wind_speed": "Tốc độ gió (m/s)",
+    "visibility": "Tầm nhìn (×10 m)",
+    "dew_point_temperature": "Nhiệt độ điểm sương (°C)",
+    "solar_radiation": "Bức xạ mặt trời (MJ/m²)",
+    "rainfall": "Lượng mưa (mm)",
+    "snowfall": "Lượng tuyết (cm)",
+    "seasons": "Mùa",
+    "holiday": "Ngày lễ",
+    "functioning_day": "Hệ thống hoạt động",
+    "date": "Ngày",
+}
+# Nhãn ngắn (cho ma trận tương quan, biểu đồ importance)
+VI_SHORT = {
+    "rented_bike_count": "Số xe thuê", "hour": "Giờ", "temperature": "Nhiệt độ", "humidity": "Độ ẩm",
+    "wind_speed": "Tốc độ gió", "visibility": "Tầm nhìn", "dew_point_temperature": "Điểm sương",
+    "solar_radiation": "Bức xạ MT", "rainfall": "Lượng mưa", "snowfall": "Lượng tuyết",
+    "seasons": "Mùa", "holiday": "Ngày lễ", "functioning_day": "Hệ thống hoạt động", "date": "Ngày (lịch)",
+}
+# Tên tiếng Việt của các đặc trưng sau FeatureEngineer (để gộp importance theo biến gốc)
+FEATURE_VI = {
+    "temperature": "Nhiệt độ", "humidity": "Độ ẩm", "wind_speed": "Tốc độ gió", "visibility": "Tầm nhìn",
+    "dew_point_temperature": "Điểm sương", "solar_radiation": "Bức xạ mặt trời",
+    "rainfall_log": "Lượng mưa (log)", "snowfall_log": "Lượng tuyết (log)",
+    "hour_sin": "sin(giờ)", "hour_cos": "cos(giờ)",
+    "is_weekend": "Cuối tuần", "is_holiday": "Ngày lễ", "is_workday": "Ngày làm việc",
+    "rush_hour": "Giờ cao điểm", "is_rain": "Có mưa", "is_snow": "Có tuyết",
+    "seasons": "Mùa", "month": "Tháng", "day_of_week": "Thứ trong tuần",
+    "hour_workday": "Giờ × loại ngày", "hour": "Giờ (one-hot)",
+}
+SEASON_VI = {"Winter": "Đông", "Spring": "Xuân", "Summer": "Hè", "Autumn": "Thu"}
+DOW_VI = ["T2", "T3", "T4", "T5", "T6", "T7", "CN"]
 
 # ----------------------------------------------------------------------------
 # Nhóm đặc trưng SAU khi qua FeatureEngineer (xem src/features.py)

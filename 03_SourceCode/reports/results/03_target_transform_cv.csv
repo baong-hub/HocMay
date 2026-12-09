@@ -1,0 +1,7 @@
+﻿model,CV_RMSE_mean,CV_RMSE_std,CV_MAE_mean,CV_MAE_std,CV_R2_mean,CV_R2_std,fit_time_s
+Ridge – Không biến đổi,320.274,18.407,244.21,15.692,0.747,0.04,0.182
+Ridge – log(1 + y),289.491,13.095,178.47,4.363,0.794,0.027,0.195
+Ridge – √y,269.519,8.031,180.054,3.825,0.822,0.016,0.193
+Gradient Boosting (HGB) – Không biến đổi,176.61,16.92,105.215,9.233,0.923,0.016,13.362
+Gradient Boosting (HGB) – log(1 + y),179.977,15.469,107.414,7.972,0.92,0.013,5.468
+Gradient Boosting (HGB) – √y,171.331,16.733,100.903,8.917,0.928,0.014,9.194

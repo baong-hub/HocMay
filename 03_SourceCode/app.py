@@ -49,7 +49,7 @@ def run(date_str, hour, temperature, humidity, wind_speed, visibility, dew_point
     ax.set(xlabel="Giờ trong ngày", ylabel="Số xe dự báo", xticks=range(0, 24, 2),
            title=f"Dự báo theo giờ ngày {date_str} (giữ nguyên thời tiết)")
     fig.tight_layout()
-    return f"{one:,} xe", fig
+    return f"{one:,} xe".replace(",", "."), fig   # dấu chấm phân cách nghìn kiểu Việt Nam
 
 
 with gr.Blocks(title="Dự báo thuê xe đạp – Nhóm 10") as demo:

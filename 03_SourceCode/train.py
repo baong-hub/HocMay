@@ -6,6 +6,10 @@ Notebook 02 dùng để THỬ NGHIỆM / TINH CHỈNH và ghi kết quả vào r
 Script này đọc hai tệp đó để TÁI LẬP đúng mô hình đã chọn:
 
     python train.py
+
+Lưu ý: best_params.json làm tròn tham số liên tục của HGB (learning_rate, l2_regularization)
+đến 5 chữ số, nên mô hình tái lập lệch rất nhỏ so với mô hình lưu từ notebook
+(RMSE test 173,7 so với 173,1; R² 0,9276 so với 0,9281).
 """
 from __future__ import annotations
 

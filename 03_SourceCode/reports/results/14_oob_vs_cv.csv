@@ -1,0 +1,4 @@
+﻿uoc_luong,RMSE
+OOB (bootstrap theo giờ),152.4
+CV 5 fold theo ngày,171.5
+Tập kiểm thử (71 ngày),181.5

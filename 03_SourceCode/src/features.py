@@ -35,7 +35,8 @@ class FeatureEngineer(BaseEstimator, TransformerMixin):
     ----------
     drop_dew_point : bool
         Bỏ 'dew_point_temperature' (tương quan rất cao với temperature) – hữu ích
-        cho mô hình tuyến tính. TODO(nhóm): thử cả hai và ghi nhận kết quả.
+        cho mô hình tuyến tính. Đã thử ở notebook 02 (mục 3): bỏ không cải thiện
+        (CV RMSE Ridge 289,5 → 291,8) nên mặc định giữ lại.
     """
 
     def __init__(self, drop_dew_point: bool = False):
@@ -56,7 +57,7 @@ class FeatureEngineer(BaseEstimator, TransformerMixin):
             X["humidity"] = X["humidity"].astype(float)
             X.loc[bad, "humidity"] = est.clip(1, 100)
 
-        date =pd.to_datetime(X[config.DATE_COL], format=config.DATE_FORMAT)
+        date = pd.to_datetime(X[config.DATE_COL], format=config.DATE_FORMAT)
 
         # --- Lịch ---------------------------------------------------------
         X["month"] = date.dt.month
@@ -77,9 +78,6 @@ class FeatureEngineer(BaseEstimator, TransformerMixin):
         X["is_snow"] = (X["snowfall"] > 0).astype(int)
         X["rainfall_log"] = np.log1p(X["rainfall"])
         X["snowfall_log"] = np.log1p(X["snowfall"])
-
-        # TODO(nhóm): thêm đặc trưng khác nếu EDA gợi ý (vd: nhiệt độ cảm nhận,
-        # tương tác temperature × is_workday, bin nhiệt độ...).
 
         drop_cols = [config.DATE_COL, "holiday", "functioning_day", "rainfall", "snowfall"]
         if self.drop_dew_point:

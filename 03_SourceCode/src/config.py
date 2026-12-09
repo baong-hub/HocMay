@@ -99,7 +99,7 @@ DOW_VI = ["T2", "T3", "T4", "T5", "T6", "T7", "CN"]
 
 # ----------------------------------------------------------------------------
 # Nhóm đặc trưng SAU khi qua FeatureEngineer (xem src/features.py)
-# TODO(nhóm): cập nhật danh sách khi thêm / bớt đặc trưng.
+# Khi thêm / bớt đặc trưng trong FeatureEngineer phải cập nhật 3 danh sách dưới đây.
 # ----------------------------------------------------------------------------
 NUMERIC_FEATURES = [
     "temperature", "humidity", "wind_speed", "visibility",

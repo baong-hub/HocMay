@@ -1,0 +1,7 @@
+﻿model,CV_RMSE_mean,CV_RMSE_std,CV_R2_mean
+Ridge + đa thức bậc 2 (alpha=0.1),212.95,8.61,0.889
+Ridge + đa thức bậc 2 (alpha=1),213.468,9.121,0.888
+Ridge + đa thức bậc 2 (alpha=10),216.874,8.547,0.885
+Ridge + đa thức bậc 2 (alpha=100),236.438,6.948,0.863
+"Ridge √y (đã tinh chỉnh, không đa thức)",269.415,8.09,
+Gradient Boosting √y (đã tinh chỉnh),168.151,16.999,

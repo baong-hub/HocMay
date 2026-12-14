@@ -1,0 +1,42 @@
+# Web demo "Dự báo nhu cầu thuê xe đạp" – public 24/24 qua Tailscale Funnel
+# Link: https://dubao-xedap.olm-cirius.ts.net
+#
+#   cd 03_SourceCode
+#   docker compose -f deploy/docker-compose.yml up -d --build
+#
+# Khóa Tailscale (TS_AUTHKEY) đặt trong deploy/.env (không commit; mẫu: .env.example).
+# Không bind cổng 80/443/3306/8080/5000 trên host (đã dùng cho dự án HR).
+name: bike-demo
+
+services:
+  web:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    image: nhom10/bike-demo:latest
+    restart: always
+    ports:
+      - "127.0.0.1:7860:7860"     # chỉ để kiểm tra nội bộ trên máy chủ
+
+  # Máy Tailscale riêng của dự án; serve.json proxy HTTPS :443 -> http://web:7860.
+  # Không dùng network_mode: service:tailscale (giống tradesim): tailscale khởi động lại
+  # thì web không bị mất network namespace.
+  tailscale:
+    image: tailscale/tailscale:stable
+    hostname: dubao-xedap
+    restart: always
+    environment:
+      TS_AUTHKEY: ${TS_AUTHKEY}
+      TS_HOSTNAME: dubao-xedap
+      TS_STATE_DIR: /var/lib/tailscale
+      TS_SERVE_CONFIG: /config/serve.json
+      TS_USERSPACE: "true"
+    volumes:
+      - tailscale_state:/var/lib/tailscale
+      - ./tailscale/serve.json:/config/serve.json:ro
+    depends_on:
+      web:
+        condition: service_healthy
+
+volumes:
+  tailscale_state:

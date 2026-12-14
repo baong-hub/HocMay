@@ -66,6 +66,24 @@ python app.py                   # mở http://127.0.0.1:7860
 pip install pycodestyle && python -m pycodestyle *.py src/*.py
 ```
 
+## Triển khai web demo public (Docker + Tailscale Funnel)
+Web demo chạy 24/24 tại: **https://dubao-xedap.olm-cirius.ts.net**
+
+Cấu hình nằm trong `deploy/`:
+- `Dockerfile`, `requirements-web.txt`: image `python:3.14-slim`, chỉ cài thư viện cần để suy luận và chép `src/`, `models/`, `predict.py`, `app.py`;
+- `docker-compose.yml` (`name: bike-demo`, mọi service `restart: always`):
+  - `web`: web demo Gradio, cổng 7860;
+  - `tailscale`: máy Tailscale riêng tên `dubao-xedap`, bật Funnel theo `tailscale/serve.json`, chuyển HTTPS :443 → `http://web:7860`;
+- `.env`: chứa `TS_AUTHKEY`, **không commit**; mẫu ở `.env.example`.
+
+Vận hành (chạy trong thư mục `03_SourceCode`):
+```bash
+docker compose -f deploy/docker-compose.yml up -d --build    # lần đầu / cập nhật mô hình hoặc mã nguồn
+docker compose -f deploy/docker-compose.yml logs -f web      # xem log web
+docker compose -f deploy/docker-compose.yml stop tailscale   # tạm tắt public (web vẫn chạy nội bộ)
+docker compose -f deploy/docker-compose.yml start tailscale  # bật public lại
+```
+
 ## Các quyết định thiết kế chính
 - **Chống rò rỉ dữ liệu:**
   - Mọi bước có học tham số (imputer, scaler, one-hot) đều nằm trong `Pipeline`, nên được fit lại trong từng fold CV.

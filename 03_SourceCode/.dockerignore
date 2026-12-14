@@ -1,0 +1,10 @@
+.git
+**/__pycache__
+**/*.pyc
+.venv
+.gradio
+.ipynb_checkpoints
+notebooks
+reports
+data
+deploy/.env

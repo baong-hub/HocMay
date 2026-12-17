@@ -83,6 +83,7 @@ def _parse_args():
 
 
 def main():
+    # pyrefly: ignore[missing-attribute]
     sys.stdout.reconfigure(encoding="utf-8")      # in tiếng Việt trên console Windows
     args = _parse_args()
     model = load_model(args.model)

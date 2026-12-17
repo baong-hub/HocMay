@@ -25,6 +25,7 @@ def build_preprocessor(numeric=None, binary=None, categorical=None, scale=True):
 
     num_steps = [("imputer", SimpleImputer(strategy="median"))]
     if scale:                          # kNN / tuyến tính cần scale; cây thì không bắt buộc
+        # pyrefly: ignore[bad-argument-type]
         num_steps.append(("scaler", StandardScaler()))
 
     return ColumnTransformer(

@@ -60,7 +60,9 @@ class FeatureEngineer(BaseEstimator, TransformerMixin):
         date = pd.to_datetime(X[config.DATE_COL], format=config.DATE_FORMAT)
 
         # --- Lịch ---------------------------------------------------------
+        # pyrefly: ignore[missing-attribute]
         X["month"] = date.dt.month
+        # pyrefly: ignore[missing-attribute]
         X["day_of_week"] = date.dt.dayofweek                     # 0 = Thứ Hai
         X["is_weekend"] = (X["day_of_week"] >= 5).astype(int)
         X["is_holiday"] = (X["holiday"] == "Holiday").astype(int)

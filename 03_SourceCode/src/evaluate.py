@@ -74,6 +74,7 @@ def error_by_group(df: pd.DataFrame, y_true, y_pred, by: str) -> pd.DataFrame:
     """MAE / RMSE / bias theo từng nhóm (giờ, mùa, ngày làm việc, có mưa...)."""
     tmp = df[[by]].copy()
     tmp["err"] = np.asarray(y_true) - np.asarray(y_pred)
+    # pyrefly: ignore[bad-return]
     return (tmp.groupby(by)["err"]
                .agg(MAE=lambda e: e.abs().mean(),
                     RMSE=lambda e: np.sqrt((e ** 2).mean()),
